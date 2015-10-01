@@ -89,6 +89,7 @@ Actor
 - восстановлена работа функции log
 - доп. Lua функции от RVP(xrLuafix)
 - добавлена функция string.split(str, [separator[, mode[, trim]]])
+- в string.format добавлена обработка шаблона %b для логических значений
 - добавлено пространство имен debug
 - итерация по оффлайновым объектам alife():iterate_objects(function(sobj)  end)
 - level.is_crosshair_shown() показана ли прицельная сетка
@@ -132,6 +133,11 @@ search light
 - iitem:get_ammo_box_curr() - количество патронов в пачке
 - iitem:set_ammo_box_curr() - установить количество патронов
 - iitem:get_ammo_box_size() - размер пачки
+
+Состояние аддонов для weapon_magazined
+- bool weapon:get_silencer_status() -- глушитель
+- bool weapon:get_gl_status() -- подствольник
+- bool weapon:get_scope_status() -- прицел
 
 InventoryOwner
 - int db.actor:belt_count() - количество предметов на поясе
