@@ -24,7 +24,7 @@ UI
 - координаты курсора vector2 get_cursor_pos()
 - событие открытия окна on_actor_menu_open
 - inv_box:open_inventory_box() -- открыть ящик
-- перемещение предметов в ящик стопкой при зажатой lshift
+- перемещение всей пачки предметов при зажатой lshift
 - get_hud():BringCustomStaticToTop("static_name") ищет указанный статик, если находит переносит его поверх остальных.
 - восстановлен показ иконок у трупов монстров
 - исправление неправильного положения иконки аддонов при апгрейде
@@ -63,6 +63,9 @@ Actor
 - bool db.actor:is_actor_outdoors() находимся ли в укрытии
 
 Прочее
+- добавлено отображение слотов ножа, фонарика и бинокля в окне инвентаря
+- пояс расширяется до 16 ячеек(5 в костюме + до 11 независящих от костюма). потребует редизайна текстур инвентаря.
+- исправлена команда "demo_record"(вылет при незагруженом уровне; скрытие главного меню, если оно было открыто)
 - восстановлен параметр запуска -nointro для отключения заставок
 - исправлено получение ранга оружия, не прописанного в mp_ranks
 - фикс сброса визуала при получении второго броника в инвентарь
@@ -112,18 +115,18 @@ Actor
 - level.press_action(dik)
 - level.release_action(dik)
 - level.hold_action(dik)
-- vector2 level.point_projection( pos ) - проекция позиции объекта на плоскость экрана
-- number obj:get_total_weight() вес инвентаря для ящиков и inventory_owner
-- number iitem:weight() инвентарный вес предмета
+- vector2 level.point_projection( pos )    - проекция позиции объекта на плоскость экрана
+- number obj:get_total_weight()            - суммарный вес инвентаря для ящиков и inventory_owner
+- number iitem:weight()                    - инвентарный вес предмета
 - flags16 iitem:set_inventory_item_flags() - флаги инв.предмета(квестовый, торгуемый и т.д.)
-- iitem:set_inventory_item_flags(flags16)- установить флаги
+- iitem:set_inventory_item_flags(flags16)  - установить флаги
 
 Bones
-- имя кости по её номеру string obj:get_bone_name(number)
-- номер кости по её имени number obj:bone_name_to_id(string)
-- видим ли меш кости bool obj:get_bone_visible(string)
-- установить видимость obj:set_bone_visible( string name, bool state, bool recursiv)
-- есть ли кость у казанным именем bool obj:bone_exist(string)
+- string obj:get_bone_name(number)   - имя кости по её номеру 
+- number obj:bone_name_to_id(string) - номер кости по её имени 
+- bool obj:get_bone_visible(string)  - включено ли отображение меша кости
+-set_bone_visible( string name, bool state, bool recursiv) - установить видимость
+- bool obj:bone_exist(string)        - есть ли кость с указанным именем в модели объекта obj
 
 search light
 - obj:switch_projector(bool) -- установить состояние
