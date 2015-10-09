@@ -92,7 +92,7 @@ Actor
 - восстановлена работа функции log
 - доп. Lua функции от RVP(xrLuafix)
 - пространство имен marshal для сериализации таблиц (https://github.com/richardhundt/lua-marshal)
-- пространство имен lfs для работы с файловой системой (https://keplerproject.github.io/luafilesystem/)
+- пространство имен lfs для работы с файловой системой (https://keplerproject.github.io/luafilesystem)
 - добавлена функция string.split(str, [separator[, mode[, trim]]])
 - в string.format добавлена обработка шаблона %b для логических значений
 - добавлено пространство имен debug
